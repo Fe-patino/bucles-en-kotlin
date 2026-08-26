@@ -3,67 +3,85 @@ package org.example
 //TIP To <b>Run</b> code, press <shortcut actionId="Run"/> or
 // click the <icon src="AllIcons.Actions.Execute"/> icon in the gutter.
 fun main() {
-    val name = "Kotlin" //val inmutable var mutable
-    var asignatura: String = "Programacion"
-    var nota = 4.0
-    var numeroDecimal = 5.99f
-    var letra = 's'
-    var num1 = 34
-    var num2 = 5
-    var enterolargo = 8L
-    var aprobo = false
-    // String, Long, Char, Boolean, Int,Float.....
+    //lista para la playlist
+    val playlist = mutableListOf("work", "que quieres de mi")
+    //ciclo para mostrar el menu
+    var opcion = 0
+    while (opcion != 8){
+        println("****** Playlist de Canciones ******")
+        println("1.- Agregar Canciones al Final")
+        println("2.- Agregar cancion en una posicion especifica")
+        println("3.- Eliminar cancion por su nombre ")
+        println("4.- Mostrar Playlist")
+        println("5.- Buscar si una cancione existe")
+        println("6.- Invertir orden")
+        println("7.- Ordenar alfabeticamente")
+        println("8.- Salir")
+        println("Seleccione una opcion: ")
+        opcion = readLine()?.toIntOrNull() ?: 0
 
-    println("Estas cursando $asignatura y tiene calificacion de: $nota")// signo peso agarra la variable
-    println("¿Aprobo?:${nota >= 4.0} ") // para hacer programacion la $ al principio (condicionales)
-    println("La suma es : ${num1 + num2}")
-    println("Aprueba:${if (nota >= 4.0) "Aprobado" else "Reprobado"}")
-    var aprobado = if (nota >= 4.0) "Aprobado" else "Repobrado"
-    //operadores logicos: and/or-->&&/||
-    var reporte = """
-        ***Asignatura:${asignatura.uppercase()}
-        **Calificacion:$nota
-        **Aprobo:$aprobado
-    """.trimMargin()
-    println(reporte)
-    //parseo o conversion de tipos de variables
-    var texto = "43"
-    var numeroEntero = texto.toInt()
-    // toFloat, toInt,toString,toChar....
-    var contador = 2
-    contador+=3//contador = contador + 3
-    contador *4// contador = contador * 4
+        when(opcion){
+            1 -> {
+                println("Ingrese el nombre de la cancion:")
+                val cancion = readLine() ?: ""
+                playlist.add(cancion)
+                println("La cancion: $cancion ha sodp agregada de manera exitosa")
 
-    var diaSemana = 5
-    when(diaSemana){
-        1-> println("Lunes")
-        2-> println("Martes")
-        3-> println("Miercoles")
-        4-> println("Juves")
-        5-> println("Viernes")
-        6,7 -> println("Fin de semana")
-        else -> println("Numero ingresado invalido")
+            }
+            2 -> {
+                println("En que posicion desea agregar la cancion (0 a ${playlist.size}):")
+                val pos = readLine()?.toIntOrNull() ?: 0
+                println("Ingrese el nombre de la cancion: ")
+                val cancion = readLine() ?: ""
+                //validamos que la posicion este en el rango de la lista
+                if(pos in 0..playlist.size) {
+                    playlist.add(index = pos, element = cancion)
+                    println("Cancion: $cancion ingresada correctamente")
+                }else{
+                    println("La posicion: $pos esta fuera del rango indicado")
+                }
+
+
+            }
+            3 ->{
+                println("Ingrese nombre de la cancin a eliminar: ")
+                val cancion = readLine() ?: ""
+                //eliminar la cancion
+                if(playlist.remove(element = cancion)) println("cancion: $cancion eliminada")
+                else println("No se encontro la cancion: $cancion en la playlist")
+
+            }
+            4 -> {
+                println("*** Lista de Canciones ***")
+                playlist.forEachIndexed { i, cancion -> println("${i + 1}. $cancion") }
+            }
+            5 -> {
+                println("Ingrese el nombre de la cancion a buscar")
+                val cancion = readLine() ?: ""
+                //verificamos si existe o no
+                if(playlist.contains(cancion)) println("La cancion esta dentro de la playlist")
+                else println("La cancion no se encuentra dentro de la playlist")
+            }
+            6 -> {
+                val invertida = playlist.reversed() //devuelve la lista invertida
+                playlist.clear() //borro el contenido de la lista
+                playlist.addAll(elements = invertida) //agrego la lista invertida
+                // se ouede mostrar con el forEachIndex si lo desea
+                println("Lista invertida de manera correcta")
+            }
+            7 -> {
+                val ordenada = playlist.sorted()
+                playlist.clear()
+                playlist.addAll(elements = ordenada)
+                //se puede mostrar con el forEachIndex si lo desea
+                println("Lista ordenada alfabeticamente de manera correcta")
+
+            }
+            8 -> {
+                println("Gracias por usar el sistema")
+
+            }
+            else -> println("Opcion incorrecta")
+        }
     }
-
-
-
-
-
-
-
-    //TIP Press <shortcut actionId="ShowIntentionActions"/> with your caret at the highlighted text
-    // to see how IntelliJ IDEA suggests fixing it.
-    println("Hello, " + name + "!")
-
-    for (i in 1..5) {
-        //TIP Press <shortcut actionId="Debug"/> to start debugging your code. We have set one <icon src="AllIcons.Debugger.Db_set_breakpoint"/> breakpoint
-        // for you, but you can always add more by pressing <shortcut actionId="ToggleLineBreakpoint"/>.
-        println("i = $i")
-    }
-    var res = sumar(n1=8,n2=89)
-    println(res)
-}
-fun sumar(n1: Int,n2: Int): Int{ // debo declarar la variable despues del () con :
-    var resultado = n1 + n2
-    return resultado
 }
